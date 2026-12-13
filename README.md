@@ -441,6 +441,7 @@ messages.
 | `Model "..." unknown to miot-spec.org` | Missing or wrong `model` | Set `model` |
 | `cannot change it (refused by the Xiaomi cloud (code ...))` | This model does not accept this setting through the cloud | Change it in Mi Home instead |
 | `sudo: unknown user homebridge` while installing | Homebridge is not installed with the official image | Use the command matching your installation |
+| `spawn ffmpeg ENOENT` or `FFmpeg not found` | The FFmpeg binary was not downloaded during the installation (network error, or npm blocked the install script) | Download it again with `cd "$(npm root -g)/homebridge-xiaomi-go2rtc/node_modules/ffmpeg-for-homebridge" && sudo env npm_package_version=$(node -p "require('./package.json').version") node install.js` (official image: the folder is under `/var/lib/homebridge/node_modules`), then restart Homebridge. Otherwise install FFmpeg yourself and set `ffmpegPath` |
 
 Also check the stream in the go2rtc web UI (Streams tab): if it does not play there, the problem is between go2rtc
 and the camera, not HomeKit.

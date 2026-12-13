@@ -452,6 +452,7 @@ et de FFmpeg.
 | `Modèle "..." inconnu de miot-spec.org` | `model` absent ou faux | Renseigner `model` |
 | `modification impossible (refusé par le cloud Xiaomi (code ...))` | Ce modèle n'accepte pas ce réglage par le cloud | Le modifier dans Mi Home |
 | `sudo: unknown user homebridge` pendant l'installation | Homebridge n'est pas installé avec l'image officielle | Utiliser la commande de votre type d'installation |
+| `spawn ffmpeg ENOENT` ou `FFmpeg introuvable` | Le binaire FFmpeg n'a pas été téléchargé à l'installation (erreur réseau, ou script d'installation bloqué par npm) | Le télécharger de nouveau avec `cd "$(npm root -g)/homebridge-xiaomi-go2rtc/node_modules/ffmpeg-for-homebridge" && sudo env npm_package_version=$(node -p "require('./package.json').version") node install.js` (image officielle : le dossier est sous `/var/lib/homebridge/node_modules`), puis redémarrer Homebridge. Sinon, installer FFmpeg vous-même et renseigner `ffmpegPath` |
 
 Vérifiez aussi le flux dans l'interface go2rtc (onglet Streams) : s'il ne s'affiche pas là, le problème est entre
 go2rtc et la caméra, pas dans HomeKit.

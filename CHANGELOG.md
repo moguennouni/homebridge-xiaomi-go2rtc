@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- **Clear message when FFmpeg is missing**: the plugin now checks FFmpeg at startup and says why the cameras show
+  nothing, instead of only failing on each stream with `spawn ffmpeg ENOENT`.
+
 ## 0.9.2
 
 - **macOS: signed go2rtc binaries.** The macOS firewall dropped the camera replies (`cs2: i/o timeout` during the
