@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 0.9.3
 
 - **Clear message when FFmpeg is missing**: the plugin now checks FFmpeg at startup and says why the cameras show
   nothing, instead of only failing on each stream with `spawn ffmpeg ENOENT`.
